@@ -7,3 +7,4 @@ BRANCH WORKFLOW
 5. GitHub Actions automatically validates the CSV data.
 6. Review the checks before merging.
 7. Merge only after the required checks pass.
+8. Validation results and test evidence are stored in the evidence folder.
