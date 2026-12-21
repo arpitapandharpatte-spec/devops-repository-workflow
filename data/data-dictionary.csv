@@ -1,0 +1,6 @@
+field,description,example
+run_id,Unique identifier for each workflow run,RUN001
+stage,"Workflow stage; assumed allowed values: received, processing, shipped, complete",processing
+status,"Run status; assumed allowed values: pending, open, closed",open
+duration_seconds,Whole-number duration in seconds; must be zero or greater,12
+version,Version label associated with the run,1.0.0

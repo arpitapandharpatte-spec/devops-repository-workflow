@@ -1,0 +1,9 @@
+BRANCH WORKFLOW
+
+1. main branch stores stable project files.
+2. Create a feature branch for each change.
+3. Make and commit changes on the feature branch.
+4. Open a Pull Request to main.
+5. GitHub Actions automatically validates the CSV data.
+6. Review the checks before merging.
+7. Merge only after the required checks pass.

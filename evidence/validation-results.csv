@@ -1,0 +1,4 @@
+test_id,test_case,expected_result,observed_result,status
+T01,Valid 24-row input,Validation passes with 24 records,Validation passed with 24 records,PASS
+T02,Empty input file,Validation rejects empty input,Input file is missing or empty,PASS
+T03,Negative duration,Validation rejects negative duration,duration_seconds cannot be negative,PASS
