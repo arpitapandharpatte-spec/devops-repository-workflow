@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Accepted,Accepted,PASS,test_normal_input_passes
+T02,Empty required field,Rejected,Rejected,PASS,test_empty_required_value_fails
+T03,Negative duration,Rejected,Rejected,PASS,test_negative_duration_fails
