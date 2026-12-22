@@ -40,3 +40,45 @@ The supplied data dictionary describes fields and examples but does not fully de
 
 ### Limitations
 This is a learning exercise using synthetic data. It does not connect to production systems or use credentials. The CI workflow validates the sample input file; it does not deploy an application.
+
+---
+
+# Swynex DevOps Internship — Task 02
+## Build CI Tests
+
+### Objective
+Add automated linting and unit tests to check Python code quality and verify the CSV validation script.
+
+### Tools used
+- Python 3.11
+- pytest — unit testing
+- Ruff — Python linting
+- GitHub Actions — CI automation
+
+### Files added
+- `tests/test_validate.py` — contains three automated test cases.
+- `pyproject.toml` — Ruff lint configuration.
+- `.github/workflows/ci-tests.yml` — CI workflow for linting and testing.
+- `evidence/ci-validation-results.csv` — records expected and observed test results.
+
+### Test cases
+
+| Test ID | Test case | Expected result | Outcome |
+|---|---|---|---|
+| T01 | Normal input | Accepted | PASS |
+| T02 | Empty required field | Rejected | PASS |
+| T03 | Negative duration | Rejected | PASS |
+
+### CI workflow
+1. GitHub Actions checks out the repository.
+2. Python 3.11 is configured.
+3. pytest and Ruff are installed.
+4. Ruff checks the Python code.
+5. pytest runs the automated tests.
+6. The workflow reports success or failure.
+
+### Execution result
+Both **Ruff lint** and **pytest** completed successfully in GitHub Actions.
+
+### Assumptions and limitations
+The unit tests use synthetic CSV records created in temporary test directories. The original `data/practice-data.csv` remains unchanged. This is a learning exercise and does not connect to production systems.
