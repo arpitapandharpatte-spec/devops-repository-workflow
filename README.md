@@ -77,8 +77,72 @@ Add automated linting and unit tests to check Python code quality and verify the
 5. pytest runs the automated tests.
 6. The workflow reports success or failure.
 
-### Execution result
-Both **Ruff lint** and **pytest** completed successfully in GitHub Actions.
 
-### Assumptions and limitations
-The unit tests use synthetic CSV records created in temporary test directories. The original `data/practice-data.csv` remains unchanged. This is a learning exercise and does not connect to production systems.
+---
+
+---
+
+## Task 03 – Containerize Demo
+
+### Objective
+Containerize a Python-based CSV validation application using Docker. The application validates delivery pipeline records and generates a validated output CSV file.
+
+### Project Structure
+All Task 03 files are maintained in a separate folder:
+
+`Task-03-Containerize-Demo/`
+
+- `data/` – Input CSV and data dictionary.
+- `scripts/` – Python validation script.
+- `output/` – Validated CSV output.
+- `evidence/` – Screenshots and validation test results.
+- `Dockerfile` – Docker image configuration.
+- `docker-compose.yml` – Container execution and environment configuration.
+- `.env.example` – Environment variable template.
+- `.dockerignore` – Files excluded from the Docker build context.
+
+### Docker Implementation
+- Built a Docker image using Python 3.12 Slim.
+- Created a non-root user named `appuser`.
+- Configured input and output paths using environment variables.
+- Used Docker Compose to build and run the application.
+- Mounted the output folder to save the generated CSV locally.
+
+### Validation Tests
+
+| Test | Description | Result |
+|---|---|---|
+| T01 | Normal input with 24 records | PASS |
+| T02 | Missing input file | PASS |
+| T03 | Invalid stage values | PASS |
+
+### Execution Instructions
+
+Build the Docker image:
+
+`docker compose build`
+
+Run the validation application:
+
+`docker compose run --rm validator`
+
+Check the container user:
+
+`docker compose run --rm validator whoami`
+
+Expected user: `appuser`
+
+### Output
+The validated records are generated at:
+
+`output/validated-practice-data.csv`
+
+### Evidence
+Screenshots and test results are available in the `evidence/` folder.
+
+### Assumptions and Limitations
+- The dataset contains synthetic practice records.
+- Allowed stages: `received`, `processing`, `shipped`, `complete`.
+- Allowed statuses: `pending`, `open`, `closed`.
+- Duration must be a non-negative integer.
+- This project is intended for local demonstration and learning, not production deployment.

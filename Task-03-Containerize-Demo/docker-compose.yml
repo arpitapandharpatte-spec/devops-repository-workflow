@@ -1,0 +1,13 @@
+services:
+  validator:
+    build: .
+    container_name: task03-validator
+    env_file:
+      - .env
+    volumes:
+      - ./output:/app/output
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
