@@ -76,9 +76,115 @@ Add automated linting and unit tests to check Python code quality and verify the
 4. Ruff checks the Python code.
 5. pytest runs the automated tests.
 6. The workflow reports success or failure.
-
 ### Execution result
+
 Both **Ruff lint** and **pytest** completed successfully in GitHub Actions.
 
 ### Assumptions and limitations
+
 The unit tests use synthetic CSV records created in temporary test directories. The original `data/practice-data.csv` remains unchanged. This is a learning exercise and does not connect to production systems.
+
+---
+
+# Swynex DevOps Internship — Task 03
+
+## Containerize Demo Using Docker
+
+### Objective
+
+Containerize the CSV validation application using Docker so that it can run consistently in an isolated environment.
+
+### Tools used
+
+- Docker Desktop
+- Docker Compose
+- Python
+- GitHub
+
+### Key implementation
+
+- Created a Dockerfile to build the application image.
+- Used Docker Compose to build and run the validator.
+- Configured the container to run as a non-root user (`appuser`).
+- Mounted input and output directories for data processing.
+- Added error handling for missing and invalid input files.
+
+### Execution results
+
+- Docker image built successfully.
+- Docker Compose application ran successfully.
+- Validation completed successfully for 24 records.
+- Non-root user verification returned `appuser`.
+- Missing-file and invalid-data scenarios were tested.
+
+### Limitations
+
+This is a local containerization exercise using synthetic CSV data. It does not deploy the application to a cloud platform or production environment.
+
+---
+
+# Swynex DevOps Internship — Task 04
+
+## Validate Deployment and Rollback
+
+### Objective
+
+Simulate an application deployment, validate deployment-related data, handle a failed deployment, and demonstrate rollback to the previous working version.
+
+### Tools used
+
+- Python
+- CSV
+- PowerShell
+- JSON
+- GitHub
+
+### Project structure
+
+- `Task-04-Validate-Deployment-and-Rollback/data/` — original practice data and synthetic invalid test data.
+- `Task-04-Validate-Deployment-and-Rollback/app/` — sample application.
+- `Task-04-Validate-Deployment-and-Rollback/scripts/` — validation, deployment, and rollback scripts.
+- `Task-04-Validate-Deployment-and-Rollback/deployments/` — deployment state information.
+- `Task-04-Validate-Deployment-and-Rollback/logs/` — deployment and rollback logs.
+- `Task-04-Validate-Deployment-and-Rollback/evidence/` — validation results and screenshots.
+
+### Validation checks
+
+The Python validation script checks:
+
+- Required CSV columns.
+- Missing or empty input files.
+- Unique and non-empty run IDs.
+- Allowed stage and status values.
+- Whole-number, non-negative duration.
+- Non-empty version values.
+
+### Test cases
+
+| Test ID | Test case | Expected result | Outcome |
+|---|---|---|---|
+| T01 | Normal input | 24 records accepted | PASS |
+| T02 | Missing input file | Validation rejected | PASS |
+| T03 | Invalid stage | Invalid record rejected at row 2 | PASS |
+
+### Deployment and rollback workflow
+
+1. Deploy Version 1 successfully.
+2. Simulate a Version 2 deployment failure.
+3. Keep the previous working version active.
+4. Execute the rollback script.
+5. Restore Version 1.
+6. Verify the deployment state using `deployment_state.json`.
+7. Check deployment and rollback logs.
+### Execution results
+
+- Version 1 deployed successfully.
+- Version 2 deployment failure was simulated.
+- The previous working version remained active after the failure.
+- Rollback successfully restored Version 1.
+- The final deployment state confirmed Version 1 as active.
+- Deployment and rollback logs were generated and checked.
+
+### Assumptions and limitations
+
+This task uses a simulated deployment environment and synthetic data. It does not deploy to a production server or cloud platform.
